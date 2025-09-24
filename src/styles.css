@@ -1,0 +1,330 @@
+/* styles.css */
+
+/* ------------------------------
+   Variables (colores y tamaños)
+   ------------------------------ */
+:root{
+  --bg: #0f1724; /* usado por fondo animado */
+  --panel: rgba(255,255,255,0.06);
+  --glass: rgba(255,255,255,0.06);
+  --muted: rgba(255,255,255,0.65);
+  --accent: #6ee7b7;      /* verde suave */
+  --accent-2: #60a5fa;    /* azul suave */
+  --danger: #fb7185;
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-blur: 8px;
+  --radius: 12px;
+  --card-padding: 18px;
+  --shadow: 0 6px 18px rgba(2,6,23,0.6);
+  --glass-gradient: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  --text: #e6eef8;
+  --accent-gradient: linear-gradient(90deg,var(--accent), var(--accent-2));
+  --glass-border-highlight: rgba(255,255,255,0.04);
+  --transition: 220ms cubic-bezier(.2,.9,.2,1);
+  --max-width: 1100px;
+}
+
+/* Dark / Light auto fallback */
+@media (prefers-color-scheme: light) {
+  :root{
+    --bg: linear-gradient(180deg,#f3f4f6,#eef2ff);
+    --panel: rgba(10,14,24,0.03);
+    --glass: rgba(255,255,255,0.7);
+    --muted: rgba(15,23,42,0.7);
+    --glass-border: rgba(10,14,24,0.06);
+    --text: #071127;
+    --shadow: 0 8px 24px rgba(8,12,20,0.06);
+  }
+}
+
+/* Use .theme-dark on body to force dark theme */
+body.theme-dark {
+  --bg: #071027;
+  --panel: rgba(255,255,255,0.03);
+  --glass: rgba(255,255,255,0.03);
+  --muted: rgba(255,255,255,0.7);
+  --glass-border: rgba(255,255,255,0.06);
+  --text: #eaf2ff;
+}
+
+/* ------------------------------
+   Global layout
+   ------------------------------ */
+* { box-sizing: border-box; }
+html,body,#root { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 400px at 10% 10%, rgba(96,165,250,0.06), transparent),
+              radial-gradient(800px 300px at 90% 80%, rgba(110,231,183,0.04), transparent),
+              var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+/* central wrapper */
+.app-container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  gap: 22px;
+}
+
+/* ------------------------------
+   Header / Top bar
+   ------------------------------ */
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(var(--glass-blur));
+}
+.topbar h1 {
+  margin:0;
+  font-size:18px;
+  letter-spacing: -0.2px;
+}
+.topbar .subtitle {
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding:8px 10px;
+  border-radius:10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color:var(--text);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.theme-toggle:active{ transform: scale(.98) }
+
+/* ------------------------------
+   Home cards (menu)
+   ------------------------------ */
+.home-grid {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:18px;
+  align-items:stretch;
+}
+@media (max-width: 920px) {
+  .home-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .home-grid { grid-template-columns: 1fr; }
+}
+
+.card {
+  padding: var(--card-padding);
+  border-radius: var(--radius);
+  background: var(--glass-gradient);
+  border: 1px solid var(--glass-border-highlight);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  justify-content:space-between;
+  min-height:120px;
+}
+.card:hover{
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(2,6,23,0.55);
+  border-color: rgba(255,255,255,0.08);
+}
+.card .title {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.icon {
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.card .label {
+  font-size:16px;
+  font-weight:600;
+}
+.card .desc {
+  color: var(--muted);
+  font-size:13px;
+  line-height:1.35;
+}
+
+/* action group inside card */
+.card .actions { display:flex; gap:10px; margin-top:auto; }
+
+/* button styles used everywhere */
+.btn {
+  padding:10px 14px;
+  border-radius:10px;
+  border: none;
+  cursor: pointer;
+  font-weight:600;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #041025;
+  box-shadow: 0 8px 20px rgba(96,165,250,0.12);
+}
+.btn:active { transform: translateY(1px) }
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: none;
+}
+
+/* ------------------------------
+   Table styles
+   ------------------------------ */
+.table-wrap {
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  padding: 10px;
+}
+.table {
+  width:100%;
+  border-collapse: collapse;
+  min-width:640px;
+}
+.table thead th{
+  text-align:left;
+  font-size:13px;
+  padding:12px 14px;
+  color:var(--muted);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+.table tbody td{
+  padding:12px 14px;
+  border-top: 1px solid rgba(255,255,255,0.02);
+  vertical-align: middle;
+  color: var(--text);
+  font-size:14px;
+}
+.table tbody tr:nth-child(even){
+  background: linear-gradient(90deg, rgba(255,255,255,0.01), transparent);
+}
+.action-btn {
+  padding:8px 10px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  margin-left:6px;
+}
+.action-btn.edit {
+  background: linear-gradient(90deg, #fcd34d, #f97316);
+  color:#071127;
+}
+.action-btn.delete {
+  background: linear-gradient(90deg, #fb7185, #f43f5e);
+  color: white;
+}
+
+/* small responsive adjustments */
+@media (max-width: 720px) {
+  .table thead { display:none; }
+  .table tbody td { display: block; width:100%; }
+  .table tbody tr { margin-bottom:12px; display:block; border-radius:10px; border:1px solid rgba(255,255,255,0.03); padding:10px; background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent); }
+}
+
+/* ------------------------------
+   Forms & inputs
+   ------------------------------ */
+.form-card {
+  padding:20px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid var(--glass-border);
+  max-width:720px;
+}
+.form-row { display:flex; gap:12px; margin-bottom:12px; align-items:center; }
+.form-row label { min-width:100px; color:var(--muted); font-size:14px; }
+.input, textarea, select {
+  flex:1;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.02);
+  color:var(--text);
+  outline:none;
+  transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+}
+.input:focus, textarea:focus, select:focus {
+  box-shadow: 0 6px 22px rgba(96,165,250,0.08);
+  border-color: rgba(96,165,250,0.26);
+  transform: translateY(-1px);
+}
+
+.form-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:6px; }
+
+/* ------------------------------
+   Small helpers & utilities
+   ------------------------------ */
+.center { display:flex; align-items:center; justify-content:center; }
+.row { display:flex; gap:12px; align-items:center; }
+.kicker { font-size:12px; color:var(--muted); }
+
+/* ------------------------------
+   Nice little animated accent
+   ------------------------------ */
+.animated-accent {
+  height:6px;
+  border-radius:999px;
+  background: linear-gradient(270deg, rgba(96,165,250,0.9), rgba(110,231,183,0.8));
+  background-size: 200% 100%;
+  animation: accentMove 4s linear infinite;
+}
+@keyframes accentMove { 0%{background-position:0% 50%} 100%{background-position:100% 50%} }
+
+/* ------------------------------
+   Footer / small print
+   ------------------------------ */
+.footer {
+  margin-top:16px;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+  padding:12px;
+}
+
+/* ------------------------------
+   Accessibility focus visible
+   ------------------------------ */
+:focus { outline: none; }
+:focus-visible { outline: 2px dashed rgba(96,165,250,0.28); outline-offset: 3px; border-radius:8px; }
+
+/* ------------------------------
+   Tiny util classes
+   ------------------------------ */
+.mb-8 { margin-bottom: 8px; }
+.mt-12 { margin-top: 12px; }
