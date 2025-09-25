@@ -38,7 +38,7 @@ function Nivel() {
       <table>
         <thead>
           <tr>
-            <th>ID</th>
+            <th>Id Nivel</th>
             <th>Nombre</th>
             <th>Descripcion</th>
             <th>Dificultad</th>

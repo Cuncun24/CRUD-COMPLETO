@@ -1,15 +1,11 @@
-/* styles.css */
 
-/* ------------------------------
-   Variables (colores y tamaños)
-   ------------------------------ */
 :root{
-  --bg: #0f1724; /* usado por fondo animado */
+  --bg: #0f1724;
   --panel: rgba(255,255,255,0.06);
   --glass: rgba(255,255,255,0.06);
   --muted: rgba(255,255,255,0.65);
-  --accent: #6ee7b7;      /* verde suave */
-  --accent-2: #60a5fa;    /* azul suave */
+  --accent: #6ee7b7;      
+  --accent-2: #60a5fa;   
   --danger: #fb7185;
   --glass-border: rgba(255,255,255,0.08);
   --glass-blur: 8px;
@@ -24,7 +20,6 @@
   --max-width: 1100px;
 }
 
-/* Dark / Light auto fallback */
 @media (prefers-color-scheme: light) {
   :root{
     --bg: linear-gradient(180deg,#f3f4f6,#eef2ff);
@@ -37,7 +32,7 @@
   }
 }
 
-/* Use .theme-dark on body to force dark theme */
+
 body.theme-dark {
   --bg: #071027;
   --panel: rgba(255,255,255,0.03);
@@ -47,9 +42,7 @@ body.theme-dark {
   --text: #eaf2ff;
 }
 
-/* ------------------------------
-   Global layout
-   ------------------------------ */
+
 * { box-sizing: border-box; }
 html,body,#root { height: 100%; }
 body {
@@ -66,7 +59,6 @@ body {
   justify-content: center;
 }
 
-/* central wrapper */
 .app-container {
   width: 100%;
   max-width: var(--max-width);
@@ -75,9 +67,7 @@ body {
   gap: 22px;
 }
 
-/* ------------------------------
-   Header / Top bar
-   ------------------------------ */
+
 .topbar {
   display:flex;
   justify-content:space-between;
@@ -100,7 +90,7 @@ body {
   color:var(--muted);
 }
 
-/* Theme toggle button */
+
 .theme-toggle {
   display:inline-flex;
   gap:8px;
@@ -115,9 +105,7 @@ body {
 }
 .theme-toggle:active{ transform: scale(.98) }
 
-/* ------------------------------
-   Home cards (menu)
-   ------------------------------ */
+
 .home-grid {
   display:grid;
   grid-template-columns: repeat(3, 1fr);
@@ -175,10 +163,10 @@ body {
   line-height:1.35;
 }
 
-/* action group inside card */
+
 .card .actions { display:flex; gap:10px; margin-top:auto; }
 
-/* button styles used everywhere */
+
 .btn {
   padding:10px 14px;
   border-radius:10px;
@@ -198,9 +186,7 @@ body {
   box-shadow: none;
 }
 
-/* ------------------------------
-   Table styles
-   ------------------------------ */
+
 .table-wrap {
   overflow: auto;
   border-radius: 12px;
@@ -250,16 +236,14 @@ body {
   color: white;
 }
 
-/* small responsive adjustments */
+
 @media (max-width: 720px) {
   .table thead { display:none; }
   .table tbody td { display: block; width:100%; }
   .table tbody tr { margin-bottom:12px; display:block; border-radius:10px; border:1px solid rgba(255,255,255,0.03); padding:10px; background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent); }
 }
 
-/* ------------------------------
-   Forms & inputs
-   ------------------------------ */
+
 .form-card {
   padding:20px;
   border-radius: 12px;
@@ -287,16 +271,11 @@ body {
 
 .form-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:6px; }
 
-/* ------------------------------
-   Small helpers & utilities
-   ------------------------------ */
 .center { display:flex; align-items:center; justify-content:center; }
 .row { display:flex; gap:12px; align-items:center; }
 .kicker { font-size:12px; color:var(--muted); }
 
-/* ------------------------------
-   Nice little animated accent
-   ------------------------------ */
+
 .animated-accent {
   height:6px;
   border-radius:999px;
@@ -306,9 +285,7 @@ body {
 }
 @keyframes accentMove { 0%{background-position:0% 50%} 100%{background-position:100% 50%} }
 
-/* ------------------------------
-   Footer / small print
-   ------------------------------ */
+
 .footer {
   margin-top:16px;
   color:var(--muted);
@@ -317,14 +294,10 @@ body {
   padding:12px;
 }
 
-/* ------------------------------
-   Accessibility focus visible
-   ------------------------------ */
+
 :focus { outline: none; }
 :focus-visible { outline: 2px dashed rgba(96,165,250,0.28); outline-offset: 3px; border-radius:8px; }
 
-/* ------------------------------
-   Tiny util classes
-   ------------------------------ */
+
 .mb-8 { margin-bottom: 8px; }
 .mt-12 { margin-top: 12px; }
